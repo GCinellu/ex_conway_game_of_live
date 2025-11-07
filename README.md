@@ -25,25 +25,6 @@ Originally designed to spawn **one GenServer per cell** (to test Elixir’s mass
 
 ---
 
-## 🧠 Architecture Overview
-MassiveConcurrentSim
-├── lib/
-│ ├── massive_concurrent_sim/
-│ │ ├── application.ex # App supervisor tree
-│ │ ├── world.ex # Single GenServer controlling grid & ticks
-│ │ └── world_supervisor.ex # (Legacy) Optional for distributed scaling
-│ └── massive_concurrent_sim_web/
-│ ├── live/simulation_live.ex # LiveView for real-time display
-│ ├── router.ex # Root "/" → SimulationLive
-│ └── endpoint.ex
-└── assets/
-├── js/app.js # Canvas rendering hook
-└── css/app.css
-
-
-
----
-
 ## ⚙️ How It Works
 
 ### 1. `World` GenServer
