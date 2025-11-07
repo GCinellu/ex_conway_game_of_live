@@ -22,10 +22,41 @@ import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
 import topbar from "../vendor/topbar"
 
+let Hooks = {}
+
+Hooks.GameOfLifeCanvas = {
+  mounted() {
+    this.canvas = this.el
+    this.ctx = this.canvas.getContext("2d")
+    this.cellSize = parseInt(this.canvas.dataset.cellSize || "10")
+    this.gridSize = 50
+    this.handleEvent("draw-grid", ({entities, tick}) => {
+      this.drawGrid(entities)
+      document.getElementById("tick").innerText = `Tick: ${tick}`
+    })
+  },
+
+  drawGrid(entities) {
+    const ctx = this.ctx
+    const size = this.cellSize
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
+    entities.forEach(e => {
+      if (e["alive?"]) {
+        ctx.fillStyle = "#22c55e" // green for alive
+        ctx.fillRect((e.x - 1) * size, (e.y - 1) * size, size, size)
+      }
+    })
+  }
+}
+
+window.Hooks = Hooks
+
+
 let csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 let liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
-  params: {_csrf_token: csrfToken}
+  params: {_csrf_token: csrfToken},
+  hooks: Hooks
 })
 
 // Show progress bar on live navigation and form submits
